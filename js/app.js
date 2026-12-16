@@ -76,11 +76,12 @@ function galeri(root) {
 // ---------- Yönlendirici ----------
 let cleanup = null;
 async function route() {
-  const v = $('#gorunum'); sfx('woosh');
+  const v = $('#gorunum'); sfx('woosh'); document.querySelectorAll('.perde').forEach(x => x.remove());
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   v.innerHTML = '';
   const hsh = location.hash || '#/';
   const parts = hsh.slice(2).split('/');
+  document.body.classList.toggle('sim', parts[0] === 'gorev' || (parts[0] === '3b' && !!parts[1]));
   try {
     if (!parts[0]) hub(v);
     else if (parts[0] === 'galeri') galeri(v);

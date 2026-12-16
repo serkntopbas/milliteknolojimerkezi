@@ -112,7 +112,8 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
   function frame(now) {
     if (stopped) return;
     const t = (now - t0) / 1000 * (opts.speed || 1);
-    const S = H; // ölçek temel
+    const S = H; // dikey konumlar için
+    const U = Math.min(H, W / 1.6); // boyutlar için (dar/dikey ekranlarda küçülür)
     drawSky(t);
 
     // ---- Ürünler
@@ -124,9 +125,9 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
       if (p <= 0) return;
       once('u' + i, 'urun');
       const sc = easeOutBack(p);
-      const w = L.w * S * sc; const h = w * im.height / im.width;
-      const bob = L.float ? Math.sin(t * 1.4 + i) * S * 0.006 : 0;
-      const sx = Math.min(1.05, (W / S) / 1.85); const x = cx + L.x * S * sx, y = L.y * S + bob;
+      const w = L.w * U * sc; const h = w * im.height / im.width;
+      const bob = L.float ? Math.sin(t * 1.4 + i) * U * 0.006 : 0;
+      const sx = Math.min(1.05, (W / U) / 1.85); const x = cx + L.x * U * sx, y = L.y * S + bob;
       ctx.save(); ctx.globalAlpha = clamp01(p * 1.5);
       if (!L.float) { ctx.fillStyle = 'rgba(0,30,60,0.25)'; ctx.beginPath(); ctx.ellipse(x, y + h * .46, w * .45, h * .08, 0, 0, Math.PI * 2); ctx.fill(); }
       ctx.drawImage(im, x - w / 2, y - h / 2, w, h); ctx.restore();
@@ -134,13 +135,13 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
 
     // ---- Türk Yıldızları
     const climbStart = 5.3, burstT = 6.75;
-    const js = S * 0.0012;
-    const startX = W / 2, startY = S * 0.80, spacing = S * 0.068;
+    const js = U * 0.0012;
+    const startX = W / 2, startY = S * 0.80, spacing = U * 0.068;
     jets.forEach((j, i) => {
       if (t < climbStart) return;
       if (!j.on) { j.on = true; j.ang = -Math.PI / 2; j.x = startX + j.fx * spacing; j.y = startY + j.fy * spacing; j.last = t; if (i === 0) sfx('jet'); }
       const dt = Math.min(0.05, t - j.last); j.last = t;
-      const speed = S * (t < burstT ? 0.30 : 0.42);
+      const speed = Math.max(U, S * 0.7) * (t < burstT ? 0.30 : 0.42);
       if (t >= burstT) {
         let d = j.target - j.ang; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
         j.ang += d * Math.min(1, dt * 1.7);
@@ -159,7 +160,7 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
     for (let k = puffs.length - 1; k >= 0; k--) {
       const p = puffs[k]; const age = t - p.b; const life = 5.2;
       if (age > life) { puffs.splice(k, 1); continue; }
-      const r = S * (0.010 + 0.024 * Math.min(1, age / 2.0));
+      const r = U * (0.010 + 0.024 * Math.min(1, age / 2.0));
       const a = 0.42 * Math.pow(1 - age / life, 1.4);
       ctx.globalAlpha = a; ctx.drawImage(puffSprite, p.x + p.vx * age - r, p.y + p.vy * age - r, r * 2, r * 2);
     }
@@ -167,7 +168,7 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
     for (let k = sparks.length - 1; k >= 0; k--) {
       const s = sparks[k]; const age = t - s.b; if (age > 1.2) { sparks.splice(k, 1); continue; }
       ctx.fillStyle = `rgba(255,255,255,${1 - age / 1.2})`;
-      ctx.beginPath(); ctx.arc(s.x + Math.cos(s.a) * s.v * age, s.y + Math.sin(s.a) * s.v * age, S * 0.004, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.arc(s.x + Math.cos(s.a) * s.v * age, s.y + Math.sin(s.a) * s.v * age, U * 0.004, 0, 6.28); ctx.fill();
     }
     jets.forEach(j => { if (j.on) drawJet(j.x, j.y, j.ang, js); });
 
@@ -175,7 +176,7 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
     const moonA = seg(t, 7.9, 9.4);
     if (moonA > 0) {
       once('ay', 'ayyildiz');
-      const G = S * 0.36 * (0.8 + 0.2 * easeOutBack(moonA));
+      const G = U * 0.36 * (0.8 + 0.2 * easeOutBack(moonA));
       const cx = W / 2, cy = S * 0.165;
       ctx.save(); ctx.globalAlpha = moonA;
       ctx.translate(cx, cy); const k = G / 60000; ctx.scale(k, k); ctx.translate(-35160, 0);
@@ -187,12 +188,12 @@ export function runIntro(canvas, imgs, logoImg, opts = {}) {
     // ---- Logo: merkezden büyüyerek gelir, sonra köşeye yerleşir
     const grow = seg(t, 0.25, 1.55), move = easeInOut(seg(t, 2.6, 3.5));
     if (grow > 0) once('logo', 'logo'); if (move > 0) once('mv', 'woosh');
-    const bigSize = S * 0.46, smallSize = S * 0.11;
+    const bigSize = U * 0.46, smallSize = Math.max(44, U * 0.11);
     const lx = W / 2 + (smallSize * 0.6 + 24 - W / 2) * move, ly = H * 0.47 + (smallSize * 0.6 + 22 - H * 0.47) * move;
     const lsize = (bigSize * easeOutBack(grow)) * (1 - move) + smallSize * move;
     // halka ışıltısı
     if (grow > 0 && move < 1) {
-      ctx.save(); ctx.globalAlpha = (1 - move) * 0.6 * grow; ctx.strokeStyle = '#fff'; ctx.lineWidth = S * 0.006;
+      ctx.save(); ctx.globalAlpha = (1 - move) * 0.6 * grow; ctx.strokeStyle = '#fff'; ctx.lineWidth = U * 0.006;
       for (let k = 0; k < 3; k++) { const rr = lsize * (0.75 + k * 0.18 + 0.05 * Math.sin(t * 3 + k)); ctx.beginPath(); ctx.arc(lx, ly, rr, t * (1 + k * .3), t * (1 + k * .3) + 4.2); ctx.stroke(); }
       ctx.restore();
     }

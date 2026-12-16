@@ -6,12 +6,22 @@ import { sfx } from '../sound.js';
 
 export { THREE };
 
+// Dikey tutulan telefon/tablette yan çevirme önerisi
+function yanCevir(stage) {
+  const dikey = () => matchMedia('(orientation: portrait)').matches && matchMedia('(pointer: coarse)').matches;
+  const k = el('div', { class: 'yancevir' }, el('div', { class: 'ikon' }, '📱'), el('b', {}, 'Cihazını yan çevir'), el('span', {}, 'Görevler yatay ekranda daha rahat oynanır.'),
+    el('button', { class: 'btn kucuk', onclick: () => { k.remove(); removeEventListener('resize', f); } }, 'Yine de devam et'));
+  const f = () => { k.style.display = dikey() ? 'flex' : 'none'; };
+  stage.append(k); f(); addEventListener('resize', f);
+}
+
 export function setup(root, baslik, opts = {}) {
   const wrap = el('div', { class: 'ekran tam' }); const stage = el('div', { class: 'sahne' }); const canvas = el('canvas'); stage.append(canvas); wrap.append(stage);
   const bar = cubuk(baslik, opts.extra || []); bar.style.position = 'absolute'; bar.style.left = bar.style.right = '0'; wrap.append(bar);
   root.append(wrap);
+  yanCevir(stage);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, opts.dpr || 1.75)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches && innerWidth < 1000 ? 1.25 : (opts.dpr || 1.75))); renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   if (opts.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
   const scene = new THREE.Scene();
@@ -69,7 +79,7 @@ export function slider(parent, pos, label, init = 0) {
 
 // Basılı tutulan düğme
 export function holdBtn(parent, text, style = {}) {
-  const b = el('button', { style: { position: 'absolute', width: '130px', height: '110px', borderRadius: '26px', border: '3px solid rgba(255,255,255,.6)', background: 'rgba(4,40,70,.55)', color: '#fff', fontSize: '22px', fontWeight: 800, touchAction: 'none', ...style } }, text);
+  const b = el('button', { class: 'hb', style: { position: 'absolute', width: '130px', height: '110px', borderRadius: '26px', border: '3px solid rgba(255,255,255,.6)', background: 'rgba(4,40,70,.55)', color: '#fff', fontSize: '22px', fontWeight: 800, touchAction: 'none', ...style } }, text);
   parent.append(b); const v = { down: false, pressed: false };
   b.addEventListener('pointerdown', e => { try { b.setPointerCapture(e.pointerId); } catch (_) { } v.down = true; v.pressed = true; b.style.background = 'rgba(255,194,58,.9)'; b.style.color = '#062a45'; sfx('tik'); });
   const up = () => { v.down = false; b.style.background = 'rgba(4,40,70,.55)'; b.style.color = '#fff'; };
@@ -105,7 +115,7 @@ export function result(parent, { baslik, metin, yildiz = 3, tekrar, devam, devam
 }
 
 export function msg(parent) {
-  const m = el('div', { class: 'hud', style: { left: '50%', top: '96px', transform: 'translateX(-50%)', fontSize: '30px', background: 'rgba(4,40,70,.6)', padding: '10px 24px', borderRadius: '18px', textAlign: 'center', maxWidth: '80%', transition: 'opacity .3s' } }); parent.append(m);
+  const m = el('div', { class: 'hud mesaj', style: { left: '50%', top: '96px', transform: 'translateX(-50%)', fontSize: '30px', background: 'rgba(4,40,70,.6)', padding: '10px 24px', borderRadius: '18px', textAlign: 'center', maxWidth: '80%', transition: 'opacity .3s' } }); parent.append(m);
   let t; return (s, ms = 2600) => { m.innerHTML = s; m.style.opacity = 1; clearTimeout(t); if (ms) t = setTimeout(() => m.style.opacity = 0, ms); };
 }
 

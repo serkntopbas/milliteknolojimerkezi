@@ -160,7 +160,7 @@ export function mount(root) {
     const ret = el('div', { style: { position: 'absolute', left: '50%', top: '50%', width: '26vh', height: '26vh', transform: 'translate(-50%,-50%)', border: '4px solid rgba(255,255,255,.9)', borderRadius: '18px', boxShadow: '0 0 0 2000px rgba(0,0,0,.18)', pointerEvents: 'none' } });
     ret.append(el('div', { style: { position: 'absolute', left: '50%', top: '-6px', bottom: '-6px', width: '2px', background: 'rgba(255,255,255,.5)' } }), el('div', { style: { position: 'absolute', top: '50%', left: '-6px', right: '-6px', height: '2px', background: 'rgba(255,255,255,.5)' } }));
     stage.append(ret);
-    const liste = el('div', { class: 'panel', style: { right: '24px', top: '100px', width: '330px', fontSize: '20px' } }); stage.append(liste);
+    const liste = el('div', { class: 'panel liste', style: { right: '24px', top: '100px', width: '330px', fontSize: '20px' } }); stage.append(liste);
     const ciz = () => { liste.innerHTML = '<b style="font-size:24px">📸 Çekilecek hedefler</b>'; hedefler.forEach(h => liste.append(el('div', { style: { padding: '4px 0', color: h.ok ? '#059669' : '#062a45', fontWeight: 700 } }, (h.ok ? '✅ ' : '⬜ ') + h.ad))); };
     ciz();
     btnL.el.style.display = btnR.el.style.display = ''; btnL.el.textContent = '◀ Batıya bak'; btnR.el.textContent = 'Doğuya bak ▶';

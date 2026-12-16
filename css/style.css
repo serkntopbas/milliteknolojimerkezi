@@ -188,3 +188,126 @@ img { -webkit-user-drag: none; user-select: none; }
   :root { --tap: 60px; }
   .ust .logo { height: 52px; }
 }
+
+/* ---------- Yan çevir uyarısı ---------- */
+.yancevir { position: absolute; inset: 0; z-index: 30; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(2, 20, 36, .88); color: #fff; text-align: center; padding: 24px; }
+.yancevir .ikon { font-size: 72px; animation: cevir 1.8s ease-in-out infinite; }
+.yancevir b { font-size: 26px; }
+.yancevir span { font-size: 17px; opacity: .9; max-width: 320px; }
+@keyframes cevir { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .ust { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  .ust .alt { display: none; }
+  .kademeler { order: 5; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .kademe { height: 48px; flex: none; }
+  .kartlar { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .galeri { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pencere h3 { font-size: 32px; }
+  .pencere ul { font-size: 18px; }
+  .pencere .sol { min-height: 220px; padding: 18px; }
+  .pencere .sol img { max-height: 240px; }
+}
+
+/* ---------- Telefon (dikey) ---------- */
+@media (max-width: 760px) {
+  :root { --tap: 52px; --r: 18px; }
+  .ust { padding: 8px 10px; }
+  .ust .logo { height: 44px; border-radius: 10px; }
+  .ust h1 { font-size: 18px; }
+  .yuvarlak { font-size: 20px; padding: 0 12px; }
+  .kademe { height: 42px; font-size: 15px; padding: 0 12px; }
+  .hub, .galeri, .alan { padding: 14px 12px 30px; }
+  .bolum h2 { font-size: 22px; }
+  .bolum h2 small { font-size: 14px; }
+  .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kart { min-height: 160px; }
+  .kart .gorsel { height: 88px; }
+  .kart .gorsel .emoji { font-size: 48px; }
+  .kart b { font-size: 17px; }
+  .kart span { font-size: 13px; }
+  .kart .rozet { font-size: 11px; padding: 2px 7px; top: 6px; right: 6px; }
+  .galeri { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .urun .gorsel { height: 110px; }
+  .urun b { font-size: 18px; }
+  .cubuk { padding: 8px 10px; gap: 8px; }
+  .cubuk h2 { font-size: 18px; }
+  .btn { font-size: 18px; padding: 0 16px; border-radius: 14px; }
+  .btn.kucuk { min-height: 46px; font-size: 16px; }
+  .yonerge { font-size: 20px; }
+  .skor { font-size: 16px; }
+  .perde { padding: 10px; }
+  .pencere { border-radius: 20px; }
+  .pencere .sag { padding: 18px; }
+  .pencere h3 { font-size: 26px; }
+  .pencere .cocuk { font-size: 21px; }
+  .pencere ul { font-size: 16px; padding-left: 18px; }
+  .bildirim { font-size: 22px; padding: 12px 20px; max-width: 92vw; }
+  .brifing { padding: 10px; }
+  .brifing .kutu { padding: 18px; border-radius: 20px; }
+  .brifing h3 { font-size: 24px; }
+  .brifing p, .brifing li { font-size: 16px; }
+  .brifing .adimlar { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .brifing .adimlar li { font-size: 14px; padding: 8px 10px; }
+  .brifing .adimlar li b { font-size: 16px; }
+  #btnGec, #btnSesIntro { font-size: 16px; padding: 8px 14px; top: 12px; }
+  #btnSesIntro { right: 110px; }
+}
+
+/* ---------- Küçük ekranlarda 3B ve görevler ---------- */
+@media (max-width: 1000px), (max-height: 600px) {
+  .sahne .hud { font-size: 15px !important; }
+  .sahne .mesaj { font-size: 17px !important; top: 58px !important; padding: 6px 14px !important; }
+  .sahne .gosterge { top: 58px !important; left: 10px !important; gap: 6px; max-width: 58%; }
+  .gosterge div { font-size: 14px; min-width: 70px; padding: 3px 8px; border-radius: 10px; }
+  .gosterge small { font-size: 10px; }
+  .joy { width: 150px; height: 150px; left: 16px !important; bottom: 16px !important; }
+  .joy .top { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .hb { width: 88px !important; height: 66px !important; font-size: 15px !important; border-radius: 16px !important; }
+  .surgu { width: 70px; height: 170px; right: 16px !important; bottom: 16px !important; border-radius: 18px; }
+  .surgu .yazi { font-size: 14px; top: -24px; }
+  .sahne canvas[width="240"], .sahne canvas[width="260"] { width: 120px !important; height: 120px !important; top: 56px !important; right: 10px !important; }
+  .sahne .liste { width: 210px !important; font-size: 14px !important; top: 56px !important; right: 10px !important; padding: 10px !important; }
+  .sahne .foto { display: none; }
+  .kol3b { gap: 8px; left: 10px !important; bottom: 10px !important; }
+  .kol3b button { width: 108px !important; height: 50px !important; font-size: 15px !important; border-radius: 14px; }
+  .ipucu3b { display: none; }
+  .sahne .panel { max-width: 92vw; }
+}
+/* yatay telefonda ana başlığı gizle: sahneye yer aç */
+@media (max-height: 560px) {
+  body.sim .ust { display: none; }
+  .cubuk { padding: 6px 10px; }
+  .cubuk .yuvarlak { height: 44px; min-width: 44px; font-size: 16px; }
+  .cubuk h2 { font-size: 18px; }
+}
+@supports (height: 100dvh) { #app, #intro { height: 100dvh; } }
+
+/* ---------- İnce ayarlar (telefon/tablet) ---------- */
+.kademe, .ust h1 { white-space: nowrap; }
+@media (max-width: 1300px) {
+  .ust .alt { display: none; }
+  .ust h1 { font-size: 24px; }
+  .kademe { font-size: 17px; padding: 0 14px; }
+}
+@media (max-width: 760px) {
+  .ust { flex-wrap: wrap; gap: 8px; }
+  .ust > div:nth-child(2) { flex: 1; min-width: 0; }
+  .ust h1 { font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+  .ust .bosluk { display: none; }
+  .ust .yuvarlak { min-width: 44px; height: 44px; padding: 0; font-size: 18px; }
+  .kademeler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+  .kademe { justify-content: center; padding: 0 4px; font-size: 13px; height: 40px; gap: 4px; }
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  #introTitle { top: 31%; }
+  #introTitle h1 { font-size: clamp(22px, 7.4vw, 52px); }
+  #introTitle p { font-size: clamp(14px, 3.6vw, 24px); }
+  #btnBasla { top: 41%; font-size: clamp(20px, 5.4vw, 36px); }
+}
+@media (max-width: 1000px), (max-height: 600px) {
+  .hs { width: 42px !important; height: 42px !important; margin: -21px 0 0 -21px !important; font-size: 19px !important; border-width: 3px !important; }
+  .hb-ust { bottom: 96px !important; }
+  .sahne canvas[width="260"] { width: 104px !important; height: 104px !important; }
+}

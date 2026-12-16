@@ -96,7 +96,7 @@ export function mount(root) {
   const say = msg(stage);
   const G = gauges(stage, { left: '24px', top: '100px' }, [['hiz', 'Hız'], ['irtifa', 'İrtifa'], ['hedef', 'Hedef'], ['mesafe', 'Mesafe']]);
   const joy = joystick(stage, { left: '40px', bottom: '40px' }, 'İleri / Dön');
-  const up = holdBtn(stage, '▲ Yüksel', { right: '30px', bottom: '170px' });
+  const up = holdBtn(stage, '▲ Yüksel', { right: '30px', bottom: '170px' }); up.el.classList.add('hb-ust');
   const dn = holdBtn(stage, '▼ Alçal', { right: '30px', bottom: '40px' });
   // mini harita
   const mm = el('canvas', { width: 260, height: 260, style: { position: 'absolute', right: '24px', top: '96px', width: '220px', height: '220px', borderRadius: '50%', border: '3px solid #fff', background: 'rgba(4,40,70,.55)' } }); stage.append(mm);
