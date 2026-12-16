@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Milli Teknoloji Keşif Merkezi | Yerli Malı Haftası</title>
+  <meta name="claude:search" content="Akıllı tahta için Türkçe eğitim uygulaması: Yerli Malı Haftası kapsamında Türkiye'nin milli teknoloji ürünlerini tanıtan keşif merkezi. Türk mavisi arayüzde açılış gösterisi, ürün galerisi, 3B modeller, uzay, deniz ve uçuş simülasyonları, eşleştirme, yapboz ve bilgi yarışması etkinlikleri ile indirilebilir boyama ve araştırma sayfaları bulunur. Okul öncesinden liseye kadar kademe seçimi vardır.">
+  <meta name="description" content="Bursa İl Milli Eğitim Müdürlüğü YEĞİTEK — Yerli Malı Haftası için akıllı tahta uyumlu Milli Teknoloji Keşif Merkezi.">
+  <meta name="theme-color" content="#04365c">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="intro">
+    <canvas id="introCanvas"></canvas>
+    <div id="introUI">
+      <div id="introTitle">
+        <h1>MİLLİ TEKNOLOJİ KEŞİF MERKEZİ</h1>
+        <p>Yerli Malı Haftası · 12-18 Aralık</p>
+      </div>
+      <button id="btnBasla" aria-label="Başla">BAŞLA ▶</button>
+      <button id="btnSesIntro" aria-label="Ses">🔊 Ses</button>
+      <button id="btnGec" aria-label="Geç">Geç ⏭</button>
+    </div>
+  </div>
+
+  <div id="app" class="gizli">
+    <header class="ust">
+      <img class="logo" src="assets/img/logo.png" alt="Bursa İl Milli Eğitim Müdürlüğü YEĞİTEK logosu">
+      <div>
+        <h1>Milli Teknoloji Keşif Merkezi</h1>
+        <div class="alt">Yerli Malı Haftası · Gök Vatan'dan Mavi Vatan'a</div>
+      </div>
+      <div class="bosluk"></div>
+      <div class="kademeler" id="kademeler"></div>
+      <button class="yuvarlak" id="btnSes" aria-label="Ses aç/kapat">🔊</button>
+      <button class="yuvarlak" id="btnTam" aria-label="Tam ekran">⛶</button>
+    </header>
+    <main id="gorunum"></main>
+  </div>
+
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
